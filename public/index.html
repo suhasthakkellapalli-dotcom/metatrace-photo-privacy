@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>MetaTrace</title
+  ><link rel="stylesheet" href="style.css" />
+  <main>
+    <header>
+      <b>MetaTrace</b><small>LOCAL WORKSPACE &nbsp; / &nbsp; METATRACE</small>
+    </header>
+    <h1>Before you share a photo</h1>
+    <p>
+      Inspect JPEG and PNG metadata on this computer. Export a fresh PNG without
+      the original EXIF fields.
+    </p>
+    <output id="status" role="alert"></output>
+    <div class="grid">
+      <section>
+        <h2>Photo input</h2>
+        <button class="light" id="example">Load example photo</button>
+        <form id="inspect">
+          <label
+            >JPEG or PNG · up to 8 MB<input
+              id="photo"
+              name="photo"
+              type="file"
+              accept="image/jpeg,image/png"
+              required /></label
+          ><button>Inspect photo</button>
+        </form>
+        <img alt="Selected photo" id="view" hidden />
+      </section>
+      <section>
+        <h2>Metadata report</h2>
+        <div id="report">
+          Choose a photo to check for location and device details.
+        </div>
+        <p></p>
+        <a id="download" hidden class="button" download="clean.png"
+          >Download clean PNG</a
+        >
+      </section>
+    </div>
+  </main>
+  <script src="app.js" defer></script>
+</html>
