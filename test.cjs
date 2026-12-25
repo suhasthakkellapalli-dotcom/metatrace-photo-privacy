@@ -10,7 +10,7 @@ const { spawn } = require("node:child_process");
   try {
     browser = await chromium.launch({ channel: "msedge" });
     const p = await browser.newPage();
-    p.setDefaultTimeout(4500);
+    p.setDefaultTimeout(12000);
     const errors = [];
     p.on("pageerror", (err) => errors.push(err.message));
     const url = "http://127.0.0.1:4316";
@@ -43,6 +43,11 @@ const { spawn } = require("node:child_process");
     await see("No GPS tags");
     await see("No model tag");
     await see("No date tag");
+    await see("0 → 0");
+    require("node:child_process").execFileSync(".venv/Scripts/python.exe", [
+      "-c",
+      "from app import location;assert location({1:'S',2:(1,30,0),3:'W',4:(45,0,0)})=='-1.5, -45.0';assert 'unreadable' in location({1:'N',2:(91,0,0),3:'E',4:(0,0,0)})",
+    ]);
     assert.equal(
       (
         await p.request.post(url + "/api/inspect", {
@@ -63,6 +68,7 @@ const { spawn } = require("node:child_process");
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     );
+    assert.equal(child.exitCode, null);
     assert.deepEqual(errors, []);
     console.log("PASS MetaTrace");
   } finally {

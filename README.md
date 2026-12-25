@@ -2,6 +2,10 @@
 
 Inspect JPEG and PNG metadata on this computer. Export a fresh PNG without the original EXIF fields.
 
+## Try this feature
+
+The report now includes the number of EXIF tags before and after export. The app reopens the encoded PNG to check its metadata. GPS parsing checks the hemisphere and coordinate ranges.
+
 ## Quick demonstration
 
 Load the synthetic photo, inspect the coordinates, download the PNG and reimport it to verify removal.
@@ -56,4 +60,4 @@ node test.cjs
 
 Visible landmarks and text remain identifiable. Only still JPEG and PNG files up to 12 MP are supported. I would add explicit color profile handling and batch export.
 
-Recommended license is MIT. Review before adding a license. See [interview guide](INTERVIEW.md).
+See [interview guide](INTERVIEW.md).

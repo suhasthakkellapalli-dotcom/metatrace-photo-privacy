@@ -72,3 +72,8 @@ Visible landmarks and text remain identifiable. Only still JPEG and PNG files up
 ### 15. What would you build next?
 
 I would add explicit color profile handling and batch export.
+
+
+## Release walkthrough
+
+The report now includes the number of EXIF tags before and after export. The app reopens the encoded PNG to check its metadata. GPS parsing checks the hemisphere and coordinate ranges.

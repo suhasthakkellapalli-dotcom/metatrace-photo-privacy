@@ -35,7 +35,12 @@ def location(gps):
     try:
         def coordinate(key):
             d, m, s = map(float, gps[key])
-            sign = -1 if gps[key - 1] in ("S", "W") else 1
+            ref = gps[key - 1]
+            if ref not in (("N", "S") if key == 2 else ("E", "W")):
+                raise ValueError
+            if not (0 <= m < 60 and 0 <= s < 60 and 0 <= d + m/60 + s/3600 <= (90 if key == 2 else 180)):
+                raise ValueError
+            sign = -1 if ref in ("S", "W") else 1
             return round(sign * (d + m / 60 + s / 3600), 6)
         return f"{coordinate(2)}, {coordinate(4)}"
     except (KeyError, TypeError, ValueError, ArithmeticError):
@@ -71,6 +76,10 @@ def inspect():
             clean.paste(pixels)
             buffer = BytesIO()
             clean.save(buffer, "PNG")
+            buffer.seek(0)
+            with Image.open(buffer) as exported:
+                exported.load()
+                fields["EXIF tags before → after"] = f"{len(tags)} → {len(exported.getexif())}"
             return {"fields": fields, "png": b64encode(buffer.getvalue()).decode()}
     except Exception:
         return {"error": "Cannot decode image. Choose a valid JPEG or PNG."}, 400
